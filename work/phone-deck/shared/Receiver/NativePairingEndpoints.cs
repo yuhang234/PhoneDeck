@@ -33,6 +33,7 @@ internal sealed record QrPairRequest(
     string? ClientLabel);
 internal sealed record PairingAdminRequest(string? PairingId);
 internal sealed record NearbyPairRequest(string? ClientId, string? ClientLabel, string? Nonce);
+internal sealed record ManualPairIdentity(bool Ok, string ComputerId, string DisplayName, string Platform);
 
 internal static class NativePairingEndpoints
 {
@@ -44,8 +45,8 @@ internal static class NativePairingEndpoints
         {
             if (context.Connection.LocalPort != host.HttpsPort)
                 return (IResult)Results.NotFound();
-            return Results.Ok(new { ok = true, computerId = host.ComputerId,
-                displayName = host.DisplayName(), platform = host.Platform });
+            return Results.Json(new ManualPairIdentity(true, host.ComputerId,
+                host.DisplayName(), host.Platform), ReceiverApiJsonContext.Default.ManualPairIdentity);
         });
         app.MapPost("/api/lan/pair/qr", async (QrPairRequest body) =>
         {

@@ -135,7 +135,7 @@ app.Use(async (context, next) =>
             && context.Request.Path == "/api/lan/pair/identity")
         || (HttpMethods.IsPost(context.Request.Method)
         && (context.Request.Path.StartsWithSegments("/api/lan/pair/qr")
-            || context.Request.Path.StartsWithSegments("/api/lan/pair/request")));
+            || context.Request.Path.StartsWithSegments("/api/lan/pair/request"))));
     var auth = isPairingBootstrap
         ? new LanAuthResult(true, null)
         : LanRequestAuthenticator.Resolve(

@@ -2717,11 +2717,13 @@ public final class MainActivity extends Activity {
                             // Older receivers only answer the UDP identity query.
                             found = LanDiscoveryClient.queryHost(host, 1200);
                         }
+                        final LanDiscoveryClient.DiscoveredComputer result = found;
                         mainHandler.post(() -> {
-                            if (found == null || found.port <= 0) {
-                                showActionFeedback("✕  " + host + " 上没有找到言渡电脑，请确认接收端已打开", theme.warning);
+                            if (result == null || result.port <= 0) {
+                                showActionFeedback("✕  无法连接 " + host
+                                        + "；检查电脑接收端、防火墙 TCP 8766 和校园网设备隔离", theme.warning);
                             } else {
-                                startNearbyPairing(found);
+                                startNearbyPairing(result);
                             }
                         });
                     });
