@@ -1,5 +1,12 @@
 # PhoneDeck 项目交接说明
 
+## 2026-12-21 校园网手动地址连接（待验证）
+
+- 手动输入 IP 原先依赖单播 UDP 8767 查询电脑身份；校园网即使允许 TCP 8766，也可能限制 UDP，导致手动添加失败。
+- 新接收端在 HTTPS 8766 提供仅返回电脑 ID、名称和平台的 `/api/lan/pair/identity`；Android 手动地址优先通过 TLS 查询，旧接收端仍回退 UDP。发放凭据仍需要电脑本机确认、四位码核对及证书固定。
+- 验证：Windows 181 项、Mac 48 项、Android 46 项单元测试通过；Android release APK 构建及 lintDebug 通过，Windows 自包含接收端/托盘构建通过。本机临时使用 .NET SDK 10.0.405 构建；具体产物与签名见 `docs/guides/CAMPUS_IP_BUILD.md`。
+- 待办：用校园网真实手机与电脑确认 TCP 8766 可达及首次配对；Windows 可执行文件尚未代码签名，Mac 安装包未制作。
+
 ## 2026-10-07 GitHub Release 中英双语（最新状态）
 
 - **范围**：用户要求仅补齐 GitHub 中英文。`README.md` 与 `README.en.md` 已提供两种语言；本次为

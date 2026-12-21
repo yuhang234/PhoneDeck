@@ -33,11 +33,21 @@ internal sealed record QrPairRequest(
     string? ClientLabel);
 internal sealed record PairingAdminRequest(string? PairingId);
 internal sealed record NearbyPairRequest(string? ClientId, string? ClientLabel, string? Nonce);
+internal sealed record ManualPairIdentity(bool Ok, string ComputerId, string DisplayName, string Platform);
 
 internal static class NativePairingEndpoints
 {
     internal static void Map(WebApplication app, NativePairingHost host)
     {
+        // Public identity for manual IP entry. No credential is returned; the phone pins the
+        // TLS certificate and still requires local approval before a credential is issued.
+        app.MapGet("/api/lan/pair/identity", (HttpContext context) =>
+        {
+            if (context.Connection.LocalPort != host.HttpsPort)
+                return (IResult)Results.NotFound();
+            return Results.Json(new ManualPairIdentity(true, host.ComputerId,
+                host.DisplayName(), host.Platform), ReceiverApiJsonContext.Default.ManualPairIdentity);
+        });
         app.MapPost("/api/lan/pair/qr", async (QrPairRequest body) =>
         {
             var clientLabel = body.ClientLabel?.Trim();

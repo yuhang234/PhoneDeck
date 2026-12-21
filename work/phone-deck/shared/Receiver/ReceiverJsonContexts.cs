@@ -9,6 +9,7 @@ using System.Text.Json.Serialization;
 [JsonSourceGenerationOptions(JsonSerializerDefaults.Web)]
 [JsonSerializable(typeof(QrPairRequest))]
 [JsonSerializable(typeof(NearbyPairRequest))]
+[JsonSerializable(typeof(ManualPairIdentity))]
 [JsonSerializable(typeof(PairingAdminRequest))]
 [JsonSerializable(typeof(RotateRequest))]
 [JsonSerializable(typeof(ClientRevokeRequest))]
